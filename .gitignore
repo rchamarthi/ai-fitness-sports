@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Data files (large, not for git)
+tennis_poc/data/videos/
+tennis_poc/data/output/
+*.npy
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
