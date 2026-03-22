@@ -1,4 +1,6 @@
-"""Extract 2D pose keypoints from video using MediaPipe Pose."""
+"""Extract 2D pose keypoints from video using MediaPipe Pose Landmarker (Tasks API)."""
+
+import os
 
 import cv2
 import mediapipe as mp
@@ -6,12 +8,21 @@ import numpy as np
 
 from tennis_poc.config import MIN_DETECTION_CONFIDENCE, MIN_TRACKING_CONFIDENCE
 
+# Default model path relative to project root
+_DEFAULT_MODEL = os.path.join(
+    os.path.dirname(__file__), "..", "data", "pose_landmarker_heavy.task"
+)
 
-def extract_poses(video_path: str) -> tuple[np.ndarray, float, tuple[int, int]]:
+
+def extract_poses(
+    video_path: str,
+    model_path: str | None = None,
+) -> tuple[np.ndarray, float, tuple[int, int]]:
     """Extract pose landmarks from every frame of a video.
 
     Args:
         video_path: Path to the input video file.
+        model_path: Path to the MediaPipe pose landmarker .task model file.
 
     Returns:
         landmarks: Array of shape (num_frames, 33, 4) with x, y, z, visibility
@@ -20,6 +31,17 @@ def extract_poses(video_path: str) -> tuple[np.ndarray, float, tuple[int, int]]:
         fps: Frames per second of the source video.
         frame_size: (width, height) of the source video.
     """
+    if model_path is None:
+        model_path = os.path.abspath(_DEFAULT_MODEL)
+
+    if not os.path.exists(model_path):
+        raise FileNotFoundError(
+            f"Pose model not found at {model_path}. "
+            "Download it with: curl -L -o tennis_poc/data/pose_landmarker_heavy.task "
+            "https://storage.googleapis.com/mediapipe-models/pose_landmarker/"
+            "pose_landmarker_heavy/float16/latest/pose_landmarker_heavy.task"
+        )
+
     cap = cv2.VideoCapture(video_path)
     if not cap.isOpened():
         raise FileNotFoundError(f"Cannot open video: {video_path}")
@@ -32,13 +54,21 @@ def extract_poses(video_path: str) -> tuple[np.ndarray, float, tuple[int, int]]:
     print(f"Video: {width}x{height} @ {fps:.1f} fps, {total_frames} frames "
           f"({total_frames / fps:.1f}s)")
 
-    mp_pose = mp.solutions.pose
-    pose = mp_pose.Pose(
-        static_image_mode=False,
-        model_complexity=2,  # highest accuracy
-        min_detection_confidence=MIN_DETECTION_CONFIDENCE,
+    # Set up PoseLandmarker with the Tasks API
+    BaseOptions = mp.tasks.BaseOptions
+    PoseLandmarker = mp.tasks.vision.PoseLandmarker
+    PoseLandmarkerOptions = mp.tasks.vision.PoseLandmarkerOptions
+    RunningMode = mp.tasks.vision.RunningMode
+
+    options = PoseLandmarkerOptions(
+        base_options=BaseOptions(model_asset_path=model_path),
+        running_mode=RunningMode.VIDEO,
+        min_pose_detection_confidence=MIN_DETECTION_CONFIDENCE,
         min_tracking_confidence=MIN_TRACKING_CONFIDENCE,
+        num_poses=1,  # single player
     )
+
+    landmarker = PoseLandmarker.create_from_options(options)
 
     all_landmarks = []
     frame_count = 0
@@ -49,14 +79,20 @@ def extract_poses(video_path: str) -> tuple[np.ndarray, float, tuple[int, int]]:
         if not ret:
             break
 
-        # MediaPipe expects RGB
+        # MediaPipe Tasks API expects RGB mp.Image
         rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-        results = pose.process(rgb)
+        mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
 
-        if results.pose_landmarks:
+        # Timestamp in milliseconds
+        timestamp_ms = int(frame_count * 1000 / fps)
+        results = landmarker.detect_for_video(mp_image, timestamp_ms)
+
+        if results.pose_landmarks and len(results.pose_landmarks) > 0:
+            # First detected pose
+            pose_lms = results.pose_landmarks[0]
             frame_landmarks = np.array(
                 [[lm.x, lm.y, lm.z, lm.visibility]
-                 for lm in results.pose_landmarks.landmark],
+                 for lm in pose_lms],
                 dtype=np.float32,
             )
             detected_count += 1
@@ -71,7 +107,7 @@ def extract_poses(video_path: str) -> tuple[np.ndarray, float, tuple[int, int]]:
                   f"({detected_count} poses detected)")
 
     cap.release()
-    pose.close()
+    landmarker.close()
 
     landmarks = np.array(all_landmarks, dtype=np.float32)
     detection_rate = detected_count / max(frame_count, 1) * 100
