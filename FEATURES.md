@@ -41,6 +41,21 @@ This document tracks every feature from plan to production. Each feature maps to
 | **Rock Climbing** | Body positioning, route efficiency | Front view | Hard — wall occlusion, unusual poses | Future |
 | **Skating/Hockey** | Stride, shooting, stops | Side view | Hard — speed, equipment occlusion | Future |
 
+### Sports That Benefit Most from Drone/Aerial View
+
+Some sports are better analyzed from above or benefit from multi-angle capture for highlights and tactics:
+
+| Sport | Why Aerial Helps | Use Case |
+|-------|-----------------|----------|
+| **Tennis** | Court coverage, movement patterns, serve toss angle | Tactical replay + highlights from above |
+| **Soccer** | Formation, positioning, runs, spatial awareness | Team tactics + individual movement heatmaps |
+| **Basketball** | Court spacing, pick-and-roll execution, defensive rotation | Play analysis + individual highlights |
+| **Golf** | Swing path from above, club face angle, approach lines | Top-down swing analysis + course strategy |
+| **Track & Field** | Lane positioning, stride patterns, relay handoffs | Sprint form + field event trajectories |
+| **Volleyball** | Court positioning, set trajectories, attack angles | Team formation + play breakdown |
+| **Cricket** | Field placement, bowling line/length, running between wickets | Tactical analysis + highlights |
+| **Baseball/Softball** | Pitch location, fielder positioning, base running paths | Defensive alignment + batting highlights |
+
 ---
 
 ## Feature Levels
@@ -136,6 +151,31 @@ This document tracks every feature from plan to production. Each feature maps to
 | Error injection (deliberate form errors) | `feature/level-10-error-inject` | Unit: injected errors detected by form analyzer | Planned |
 | Cosmos/world model evaluation | `feature/level-10-world-model-eval` | Research: document generation quality for sports | Planned |
 
+### Level 11 — Drone / Multi-Angle Capture
+| Feature | PR | Tests | Status |
+|---------|----|----|--------|
+| Drone SDK integration (DJI Mini / Tello) | `feature/level-11-drone-sdk` | Unit: connect, takeoff, stream video, land | Planned |
+| Autonomous follow mode (track player) | `feature/level-11-drone-follow` | Integration: drone tracks player around court | Planned |
+| Multi-angle session recording | `feature/level-11-multi-angle` | Integration: drone + phone capture synced by timestamp | Planned |
+| Aerial pose estimation | `feature/level-11-aerial-pose` | Unit: detect player pose from top-down/angled drone view | Planned |
+| Multi-angle 3D reconstruction | `feature/level-11-3d-from-angles` | Integration: fuse phone side-view + drone aerial into better 3D | Planned |
+| Highlight reel generation | `feature/level-11-highlights` | Integration: auto-select best shots, compile multi-angle highlight video | Planned |
+| Movement heatmap from aerial view | `feature/level-11-heatmap` | Unit: generate court coverage heatmap from drone footage | Planned |
+| Tactical analysis (court positioning) | `feature/level-11-tactical` | Integration: analyze positioning patterns, suggest improvements | Planned |
+
+**Drone hardware targets (lightweight, consumer-grade):**
+- DJI Mini 4 Pro (~250g, 4K, ActiveTrack, no FAA registration needed under 250g)
+- DJI Tello (for dev/testing — cheap, has SDK, indoor-safe)
+- Future: custom lightweight drone optimized for court sports
+
+**Key drone considerations:**
+- Indoor vs outdoor (most courts are outdoor, but some sports are indoor)
+- Battery life (~30-45 min for DJI Mini = one practice session)
+- Noise level (shouldn't distract players)
+- Safety (lightweight drones, geofencing around court)
+- Regulations (sub-250g avoids most FAA restrictions in the US)
+- Weather (wind limits for lightweight drones)
+
 ---
 
 ## PR Workflow
@@ -161,9 +201,14 @@ Level 2 (classification) ──────────────────�
 Level 3 (form analysis) ───── Level 6 (multi-sport) ───────────────────────
     |                              |
 Level 4 (real-time) ──────── Level 7 (3D pose) ────── Level 8 (physics) ──
-    |                                                       |
+    |                              |                        |
 Level 5 (iOS live) ──────── Level 9 (AI coaching) ── Level 10 (synth data)
+                                   |
+                             Level 11 (drone/multi-angle)
+                               depends on: Level 5 (iOS) + Level 7 (3D pose)
 ```
 
 Levels 6-10 can be worked on in parallel once Level 3 is complete.
 Level 5 (iOS) depends on Level 4 (real-time) but can start in parallel.
+Level 11 (drone) depends on Level 5 (live camera) for sync + Level 7 (3D pose) for multi-angle fusion.
+Drone highlight reel can start earlier (after Level 3) as it only needs shot detection + classification.
