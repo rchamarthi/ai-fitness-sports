@@ -1,10 +1,9 @@
-"""Step 2 test: Detect shots from pre-extracted pose landmarks.
+"""Step 2 test: Detect shots and render debug overlay video.
 
-Requires: landmarks.npy from test_pose_extraction.py
+Requires: landmarks.npy from test_pose_extraction.py + original video
 
 Usage:
-    python -m tennis_poc.test_shot_detection
-    python -m tennis_poc.test_shot_detection --landmarks tennis_poc/data/output/landmarks.npy --fps 30
+    python -m tennis_poc.test_shot_detection --video tennis_poc/data/videos/wall_practice.mp4 --landmarks tennis_poc/data/output/wall_practice/landmarks.npy
 """
 
 import argparse
@@ -14,10 +13,13 @@ import numpy as np
 
 from tennis_poc.core.shot_detector import detect_shots, get_wrist_velocity
 from tennis_poc.viz.shot_timeline import plot_shot_timeline
+from tennis_poc.viz.skeleton_overlay import render_debug_video
 
 
 def main():
     parser = argparse.ArgumentParser(description="Test shot detection")
+    parser.add_argument("--video", default=None,
+                        help="Path to original video (for debug overlay)")
     parser.add_argument("--landmarks", default="tennis_poc/data/output/landmarks.npy",
                         help="Path to landmarks.npy from pose extraction")
     parser.add_argument("--fps", type=float, default=30.0,
@@ -58,6 +60,14 @@ def main():
     timeline_path = output_dir / "shot_timeline.png"
     plot_shot_timeline(shots, wrist_vel, args.fps, str(timeline_path))
 
+    # Render debug overlay video if video path provided
+    if args.video:
+        print("\nRendering debug overlay video...")
+        debug_path = output_dir / "debug_overlay.mp4"
+        render_debug_video(
+            args.video, landmarks, str(debug_path), shots=shots,
+        )
+
     # Summary
     print(f"\n{'=' * 60}")
     print("SUMMARY")
@@ -69,6 +79,8 @@ def main():
         print(f"  Avg peak velocity: {np.mean([s.peak_velocity for s in shots]):.3f}")
         print(f"  Avg confidence: {np.mean([s.confidence for s in shots]):.2f}")
     print(f"  Timeline plot: {timeline_path}")
+    if args.video:
+        print(f"  Debug video: {output_dir / 'debug_overlay.mp4'}")
 
 
 if __name__ == "__main__":
