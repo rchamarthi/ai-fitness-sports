@@ -88,7 +88,7 @@ Some sports are better analyzed from above or benefit from multi-angle capture f
 | Feature | PR | Tests | Status |
 |---------|----|----|--------|
 | Tennis reference angles database | `feature/level-3-reference-angles` | Unit: all shot types have defined checkpoints | Planned |
-| Form deviation scoring | `feature/level-3-form-scoring` | Unit: good form scores > bad form; score range 0-100 | Planned |
+| Form deviation scoring | `feature/level-3-form-scoring` | Unit: good form scores > bad form; score range 0-100 | Done |
 | Per-shot form report generation | `feature/level-3-form-report` | Integration: generates report card per shot with tips | Planned |
 | Angle time-series plots | `feature/level-3-angle-plots` | Visual: plots show angles with reference bands | Planned |
 | End-to-end pipeline (run_pipeline.py) | `feature/level-3-full-pipeline` | Integration: video in -> full analysis JSON + visuals out | Planned |
