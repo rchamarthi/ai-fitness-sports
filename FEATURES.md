@@ -80,7 +80,7 @@ Some sports are better analyzed from above or benefit from multi-angle capture f
 ### Level 2 — Tennis Shot Classification
 | Feature | PR | Tests | Status |
 |---------|----|----|--------|
-| Forehand vs backhand classifier | `feature/level-2-fh-bh-classify` | Unit: >80% accuracy on labeled test shots | Planned |
+| Forehand vs backhand classifier | `feature/level-2-fh-bh-classify` | Unit: >80% accuracy on labeled test shots | Done |
 | Serve detection | `feature/level-2-serve-detect` | Unit: identifies serves by wrist height pattern | Planned |
 | Shot phase segmentation (prep/contact/follow-through) | `feature/level-2-phase-segment` | Unit: phases align with visual inspection | Planned |
 
