@@ -1,0 +1,198 @@
+# Reference angles for tennis shots by phase.
+# Values are based on biomechanics literature for recreational-to-advanced players.
+# Each joint entry has min/max (degrees) and a short description.
+
+forehand:
+  prep:
+    elbow_angle:
+      min: 80
+      max: 120
+      description: "Racket arm elbow bent during backswing preparation"
+    shoulder_angle:
+      min: 30
+      max: 70
+      description: "Racket arm shoulder externally rotated and abducted"
+    knee_angle:
+      min: 110
+      max: 150
+      description: "Knees slightly bent for loading phase"
+    hip_angle:
+      min: 140
+      max: 170
+      description: "Hips rotated away from net, slight forward lean"
+    trunk_rotation:
+      min: 30
+      max: 60
+      description: "Shoulders turned sideways relative to hips"
+  contact:
+    elbow_angle:
+      min: 130
+      max: 170
+      description: "Arm extending through contact point"
+    shoulder_angle:
+      min: 60
+      max: 100
+      description: "Shoulder driving arm forward at contact"
+    knee_angle:
+      min: 140
+      max: 170
+      description: "Legs extending to push up and into the shot"
+    hip_angle:
+      min: 155
+      max: 180
+      description: "Hips squared to net at contact"
+    trunk_rotation:
+      min: 0
+      max: 20
+      description: "Torso facing net at contact"
+  follow_through:
+    elbow_angle:
+      min: 100
+      max: 160
+      description: "Arm wrapping across body after contact"
+    shoulder_angle:
+      min: 70
+      max: 130
+      description: "Shoulder continuing rotation across body"
+    knee_angle:
+      min: 140
+      max: 175
+      description: "Legs fully extended after push-off"
+    hip_angle:
+      min: 155
+      max: 180
+      description: "Hips open, facing net or beyond"
+    trunk_rotation:
+      min: -20
+      max: 10
+      description: "Torso rotated past net-facing position"
+
+backhand:
+  prep:
+    elbow_angle:
+      min: 90
+      max: 140
+      description: "Racket arm elbow bent, unit turn completed"
+    shoulder_angle:
+      min: 20
+      max: 60
+      description: "Shoulder coiled across body during backswing"
+    knee_angle:
+      min: 110
+      max: 150
+      description: "Knees loaded for weight transfer"
+    hip_angle:
+      min: 140
+      max: 170
+      description: "Hips turned away from net"
+    trunk_rotation:
+      min: 30
+      max: 65
+      description: "Full unit turn, shoulders perpendicular to net"
+  contact:
+    elbow_angle:
+      min: 140
+      max: 175
+      description: "Arm nearly straight at two-handed or one-handed contact"
+    shoulder_angle:
+      min: 50
+      max: 90
+      description: "Shoulder pulling arm through contact zone"
+    knee_angle:
+      min: 135
+      max: 170
+      description: "Legs extending to drive through the shot"
+    hip_angle:
+      min: 155
+      max: 180
+      description: "Hips rotating to face net"
+    trunk_rotation:
+      min: 0
+      max: 20
+      description: "Torso squared to net at contact"
+  follow_through:
+    elbow_angle:
+      min: 90
+      max: 150
+      description: "Arm follows through high or across body"
+    shoulder_angle:
+      min: 80
+      max: 140
+      description: "Shoulder continuing upward/across motion"
+    knee_angle:
+      min: 145
+      max: 175
+      description: "Legs extended after push-off"
+    hip_angle:
+      min: 160
+      max: 180
+      description: "Hips open after rotation"
+    trunk_rotation:
+      min: -20
+      max: 10
+      description: "Torso rotated past net-facing"
+
+serve:
+  prep:
+    elbow_angle:
+      min: 70
+      max: 110
+      description: "Racket arm elbow in trophy position, deeply bent"
+    shoulder_angle:
+      min: 80
+      max: 130
+      description: "Shoulder abducted and externally rotated"
+    knee_angle:
+      min: 100
+      max: 140
+      description: "Deep knee bend for upward explosion"
+    hip_angle:
+      min: 140
+      max: 170
+      description: "Hips sideways, back arched slightly"
+    trunk_rotation:
+      min: 30
+      max: 60
+      description: "Shoulders turned sideways for coil"
+  contact:
+    elbow_angle:
+      min: 150
+      max: 180
+      description: "Arm fully extended at highest reach point"
+    shoulder_angle:
+      min: 150
+      max: 180
+      description: "Shoulder fully abducted, arm overhead"
+    knee_angle:
+      min: 160
+      max: 180
+      description: "Legs fully extended, often leaving ground"
+    hip_angle:
+      min: 165
+      max: 180
+      description: "Full hip extension driving upward"
+    trunk_rotation:
+      min: 0
+      max: 15
+      description: "Torso facing net at contact"
+  follow_through:
+    elbow_angle:
+      min: 80
+      max: 140
+      description: "Arm pronating and decelerating across body"
+    shoulder_angle:
+      min: 40
+      max: 100
+      description: "Shoulder adducting as arm comes down"
+    knee_angle:
+      min: 120
+      max: 160
+      description: "Landing leg absorbing impact"
+    hip_angle:
+      min: 140
+      max: 170
+      description: "Hips flexing forward on landing"
+    trunk_rotation:
+      min: -10
+      max: 20
+      description: "Torso rotating into the court"
