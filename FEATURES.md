@@ -81,7 +81,7 @@ Some sports are better analyzed from above or benefit from multi-angle capture f
 | Feature | PR | Tests | Status |
 |---------|----|----|--------|
 | Forehand vs backhand classifier | `feature/level-2-fh-bh-classify` | Unit: >80% accuracy on labeled test shots | Planned |
-| Serve detection | `feature/level-2-serve-detect` | Unit: identifies serves by wrist height pattern | Planned |
+| Serve detection | `feature/level-2-serve-detect` | Unit: identifies serves by wrist height pattern | Done |
 | Shot phase segmentation (prep/contact/follow-through) | `feature/level-2-phase-segment` | Unit: phases align with visual inspection | Planned |
 
 ### Level 3 — Form Analysis + Scoring
