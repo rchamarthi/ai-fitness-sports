@@ -1,0 +1,162 @@
+# Reference angle ranges for tennis shots.
+# Structure: shot_type -> phase -> joint -> {min, max, description}
+# Angles are in degrees. Ranges represent the acceptable window for good form.
+
+forehand:
+  prep:
+    elbow_angle:
+      min: 80
+      max: 130
+      description: "Racket arm elbow bent during backswing"
+    shoulder_angle:
+      min: 40
+      max: 90
+      description: "Shoulder abduction during backswing"
+    knee_angle:
+      min: 110
+      max: 160
+      description: "Knees slightly bent for loading"
+    hip_angle:
+      min: 140
+      max: 175
+      description: "Hips relatively upright with slight rotation"
+  contact:
+    elbow_angle:
+      min: 140
+      max: 175
+      description: "Arm nearly fully extended at contact"
+    shoulder_angle:
+      min: 70
+      max: 120
+      description: "Shoulder forward and elevated at contact"
+    knee_angle:
+      min: 140
+      max: 175
+      description: "Legs extending through contact"
+    hip_angle:
+      min: 150
+      max: 180
+      description: "Hips rotating forward at contact"
+  follow_through:
+    elbow_angle:
+      min: 100
+      max: 160
+      description: "Elbow bends as racket wraps around"
+    shoulder_angle:
+      min: 90
+      max: 150
+      description: "Shoulder continues upward arc"
+    knee_angle:
+      min: 140
+      max: 175
+      description: "Legs fully extended"
+    hip_angle:
+      min: 150
+      max: 180
+      description: "Hips fully rotated forward"
+
+backhand:
+  prep:
+    elbow_angle:
+      min: 90
+      max: 140
+      description: "Racket arm elbow bent during backswing"
+    shoulder_angle:
+      min: 30
+      max: 80
+      description: "Shoulder rotated back for backhand prep"
+    knee_angle:
+      min: 110
+      max: 160
+      description: "Knees loaded for backhand"
+    hip_angle:
+      min: 140
+      max: 175
+      description: "Hips turned sideways"
+  contact:
+    elbow_angle:
+      min: 140
+      max: 180
+      description: "Arm extended at contact (one-handed) or partially bent (two-handed)"
+    shoulder_angle:
+      min: 60
+      max: 110
+      description: "Shoulder forward at contact"
+    knee_angle:
+      min: 140
+      max: 175
+      description: "Legs extending"
+    hip_angle:
+      min: 150
+      max: 180
+      description: "Hips rotating forward"
+  follow_through:
+    elbow_angle:
+      min: 100
+      max: 160
+      description: "Arm finishes across body"
+    shoulder_angle:
+      min: 80
+      max: 140
+      description: "Shoulder high in follow-through"
+    knee_angle:
+      min: 140
+      max: 175
+      description: "Standing tall"
+    hip_angle:
+      min: 150
+      max: 180
+      description: "Hips square to net"
+
+serve:
+  prep:
+    elbow_angle:
+      min: 60
+      max: 120
+      description: "Elbow deeply bent in trophy position"
+    shoulder_angle:
+      min: 60
+      max: 120
+      description: "Shoulder abducted and externally rotated"
+    knee_angle:
+      min: 100
+      max: 150
+      description: "Deep knee bend for loading"
+    hip_angle:
+      min: 130
+      max: 170
+      description: "Slight hip hinge for loading"
+  contact:
+    elbow_angle:
+      min: 150
+      max: 180
+      description: "Arm fully extended at contact"
+    shoulder_angle:
+      min: 140
+      max: 180
+      description: "Shoulder fully elevated at contact"
+    knee_angle:
+      min: 155
+      max: 180
+      description: "Full leg extension (often airborne)"
+    hip_angle:
+      min: 160
+      max: 180
+      description: "Full hip extension"
+  follow_through:
+    elbow_angle:
+      min: 80
+      max: 140
+      description: "Arm decelerating, elbow bending"
+    shoulder_angle:
+      min: 60
+      max: 130
+      description: "Arm coming down across body"
+    knee_angle:
+      min: 120
+      max: 170
+      description: "Landing with slight knee bend"
+    hip_angle:
+      min: 140
+      max: 175
+      description: "Hips rotating forward"
