@@ -75,7 +75,7 @@ Some sports are better analyzed from above or benefit from multi-angle capture f
 | Joint angle math utilities | `feature/level-1-joint-angles` | Unit: known angles computed correctly | Planned |
 | Wrist velocity signal extraction | `feature/level-1-wrist-velocity` | Unit: velocity peaks at swing moments | Planned |
 | Shot boundary detection | `feature/level-1-shot-detection` | Integration: detects >85% of shots in test video | Planned |
-| Shot timeline visualization | `feature/level-1-shot-timeline` | Visual: timeline matches manual count | Planned |
+| Shot timeline visualization | `feature/level-1-shot-timeline` | Visual: timeline matches manual count | Done |
 
 ### Level 2 — Tennis Shot Classification
 | Feature | PR | Tests | Status |
