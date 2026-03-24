@@ -1,0 +1,55 @@
+# Reference angle ranges for tennis shots.
+# Each entry specifies the expected angle range (min, max) in degrees
+# for a given joint at a specific phase of the shot.
+# These are approximate values based on coaching literature.
+
+forehand:
+  preparation:
+    elbow_angle: [80, 130]
+    shoulder_angle: [40, 90]
+    knee_angle: [130, 170]
+    hip_angle: [140, 175]
+  contact:
+    elbow_angle: [140, 180]
+    shoulder_angle: [70, 120]
+    knee_angle: [140, 175]
+    hip_angle: [150, 180]
+  follow_through:
+    elbow_angle: [90, 150]
+    shoulder_angle: [100, 160]
+    knee_angle: [150, 180]
+    hip_angle: [155, 180]
+
+backhand:
+  preparation:
+    elbow_angle: [70, 120]
+    shoulder_angle: [50, 100]
+    knee_angle: [130, 170]
+    hip_angle: [140, 175]
+  contact:
+    elbow_angle: [140, 180]
+    shoulder_angle: [80, 130]
+    knee_angle: [140, 175]
+    hip_angle: [150, 180]
+  follow_through:
+    elbow_angle: [100, 160]
+    shoulder_angle: [110, 170]
+    knee_angle: [150, 180]
+    hip_angle: [155, 180]
+
+serve:
+  preparation:
+    elbow_angle: [60, 110]
+    shoulder_angle: [80, 140]
+    knee_angle: [110, 155]
+    hip_angle: [130, 170]
+  contact:
+    elbow_angle: [150, 180]
+    shoulder_angle: [150, 180]
+    knee_angle: [155, 180]
+    hip_angle: [160, 180]
+  follow_through:
+    elbow_angle: [80, 140]
+    shoulder_angle: [60, 120]
+    knee_angle: [150, 180]
+    hip_angle: [155, 180]
